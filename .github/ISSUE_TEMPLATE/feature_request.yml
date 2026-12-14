@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a change that addresses a specific need.
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: What problem should be solved, and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe expected behavior and how success could be verified.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and constraints
+      description: Existing approaches, trade-offs, dependencies, or relevant limitations.
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and references
+      description: Affected users, compatibility, security, performance, or related work. Exclude confidential information.

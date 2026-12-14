@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible defect or unexpected behavior.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report vulnerabilities privately using the repository's security policy.
+        Do not include secrets, personal data, or confidential logs.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Include minimal steps, inputs, and commands. Explain if reproduction is not yet possible.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Version or commit, operating system, toolchain, and relevant configuration.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and impact
+      description: Include relevant redacted diagnostics, frequency, impact, or a known workaround.
