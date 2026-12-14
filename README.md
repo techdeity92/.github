@@ -1,8 +1,8 @@
-# TechDeity
+# Engineering Standards
 
 Shared engineering standards and repository defaults.
 
-Simplicity, correctness, reproducibility, security and efficiency guide the work. Use the right tools for the problem and let the evidence support the result.
+Prefer simple, correct, secure and reproducible solutions. Scale verification with risk and use resources efficiently.
 
 ## Standards
 
