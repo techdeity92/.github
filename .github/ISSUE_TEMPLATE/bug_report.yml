@@ -24,7 +24,9 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Version or commit, operating system, toolchain, and relevant configuration.
+      description: Include version or commit, operating system, toolchain, and relevant configuration. Identify unknowns or explain if not applicable.
+    validations:
+      required: true
   - type: textarea
     id: evidence
     attributes:

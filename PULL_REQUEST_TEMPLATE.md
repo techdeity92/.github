@@ -19,7 +19,8 @@ State the exact revision tested. For local validation, include commands and rele
 For CI, link the runs and identify whether the tested revision is the PR head or merge candidate.
 Report actual results: passed, failed, not run, unavailable, or inconclusive.
 Explain material omissions and what remains required before merge.
-For bug fixes, show regression evidence where practical.
+For bug fixes, show failure-before / success-after regression evidence where practical.
+Identify material review or coverage gaps. Do not claim acceptance solely from passing checks.
 Update evidence after changes to the candidate. Never present an earlier result as current.
 -->
 
@@ -39,6 +40,6 @@ Add these sections only when relevant:
 - References: issues, advisories, specifications or durable evidence not linked above.
 
 Remove unused visible sections and placeholders before requesting review.
-Never include secrets, private data or raw sensitive logs.
+Never include secrets, private data or raw sensitive logs. Restrict evidence links to authorized readers.
 A description is not a substitute for independent verification or merge authorization.
 -->

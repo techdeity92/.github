@@ -1,6 +1,11 @@
 name: Feature request
 description: Propose a change that addresses a specific need.
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include secrets, personal data, or confidential project details.
+        Report vulnerabilities privately using the repository's security policy.
   - type: textarea
     id: purpose
     attributes:
