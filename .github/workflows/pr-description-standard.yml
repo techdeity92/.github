@@ -1,0 +1,61 @@
+# Reusable description check. A caller workflow is required in every repository.
+# This check validates structure, not the truth of evidence or merge authorization.
+name: PR description standard
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  description:
+    name: PR description standard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Validate Purpose, Changes, Validation, Impact
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          if not os.environ.get("PR_NUMBER"):
+              print("This reusable workflow must be called from a pull_request event.", file=sys.stderr)
+              sys.exit(1)
+
+          text = re.sub(r"<!--.*?-->", "", os.environ.get("PR_BODY", ""), flags=re.S)
+          headings = list(re.finditer(r"(?m)^##[ \t]+([^\r\n]+?)[ \t]*$", text))
+          expected = ["Purpose", "Changes", "Validation", "Impact"]
+          positions = {}
+          for i, match in enumerate(headings):
+              name = match.group(1).strip()
+              if name not in expected:
+                  continue
+              if name in positions:
+                  print(f"Duplicate required section: {name}", file=sys.stderr)
+                  sys.exit(1)
+              end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
+              positions[name] = (match.start(), text[match.end():end].strip())
+
+          if len(positions) != 4 or [name for name in expected if name not in positions]:
+              print("Required PR sections: ## Purpose, ## Changes, ## Validation, ## Impact", file=sys.stderr)
+              sys.exit(1)
+          if [positions[name][0] for name in expected] != sorted(positions[name][0] for name in expected):
+              print("Required PR sections must be in template order.", file=sys.stderr)
+              sys.exit(1)
+
+          for name in expected:
+              body = positions[name][1]
+              cleaned = re.sub(r"[\s\W_]+", "", body, flags=re.UNICODE).lower()
+              if len(cleaned) < 12 or cleaned in {"todo", "tbd", "none", "na", "placeholder"}:
+                  print(f"Section {name} needs a substantive description.", file=sys.stderr)
+                  sys.exit(1)
+
+          print("PR description has the four required, non-empty sections.")
+          PY
